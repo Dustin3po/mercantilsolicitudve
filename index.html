@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100% Banco - Solicitud</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#F0F6FC;min-height:100vh}
+.top-bar{background:#0052A3;height:60px;display:flex;align-items:center;padding:0 20px}
+.header-content{width:100%;display:flex;align-items:center;justify-content:space-between}
+.menu-dots{display:flex;flex-direction:column;gap:4px;cursor:pointer}
+.menu-dots span{width:5px;height:5px;background:#FFF;border-radius:50%}
+.main-wrapper{display:flex;justify-content:center;padding:24px 16px 40px}
+.login-box{background:#FFF;width:100%;max-width:420px;border-radius:20px;padding:28px 22px 24px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.title{font-size:22px;font-weight:700;color:#0052A3;text-align:center;margin-bottom:22px}
+.slider-container{position:relative;width:100%;padding:12px 0 4px;margin-bottom:8px}
+input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:10px;background:linear-gradient(90deg,#0052A3,#FF6633);outline:none;cursor:pointer}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;border-radius:50%;background:#FFF;border:4px solid #FF6633;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:grab;transition:transform .15s}
+input[type="range"]::-webkit-slider-thumb:active{cursor:grabbing;transform:scale(1.15)}
+input[type="range"]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#FFF;border:4px solid #FF6633;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:grab}
+.amount-section{text-align:center;margin-bottom:18px}
+.amount-title{font-size:38px;font-weight:700;color:#0052A3;letter-spacing:-.5px}
+.amount-bs{font-size:14px;color:#7B8D9E;margin-top:4px}
+.tooltip-card{background:#F0F6FC;border-left:4px solid #0052A3;border-radius:10px;padding:14px 16px;font-size:13px;color:#556B7D;line-height:1.5;margin:18px 0}
+.quota-box{background:#FFF;border:1.5px solid #C5D1DC;border-radius:12px;padding:14px 16px;text-align:center;margin-bottom:20px}
+.quota-box .label{font-size:12px;color:#7B8D9E;margin-bottom:6px}
+.quota-box .value{font-size:20px;font-weight:700;color:#FF6633}
+.terms-container{display:flex;align-items:center;gap:10px;margin-bottom:22px;justify-content:center}
+.terms-container input{width:18px;height:18px;accent-color:#0052A3;cursor:pointer}
+.terms-container label{font-size:13px;color:#556B7D;cursor:pointer}
+.btn-submit{width:100%;height:52px;background:#0052A3;color:#FFF;border:none;border-radius:26px;font-size:17px;font-weight:600;cursor:pointer}
+.btn-submit:hover{background:#003E7E}
+.btn-submit.error{background:#E53935}
+.btn-submit:disabled{opacity:.6;cursor:not-allowed}
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+<div class="header-content">
+<div class="logo-container">
+<img src="logo.png" alt="Mercantil Banco" style="height:30px;object-fit:contain">
+</div>
+<div class="menu-dots"><span></span><span></span><span></span></div>
+</div>
+</header>
+
+<main class="main-wrapper">
+<div class="login-box">
+
+<h1 class="title">Solicitud de crédito</h1>
+
+<div class="amount-section">
+<div class="amount-title" id="displayAmount">$70,00</div>
+<div class="amount-bs" id="displayBs">Bs. 64.845,20 Tasa BCV</div>
+</div>
+
+<div class="slider-container">
+<input type="range" id="creditSlider" min="20" max="3500" step="5" value="20">
+</div>
+
+<div class="tooltip-card">
+¡Mueve el deslizador para elegir cuánto crédito necesitas! Asegúrate de que el monto solicitado sea el correcto. Si no tienes disponible el saldo de <span id="displayTooltipBalance">Bs. 64.845,20</span> en tu cuenta tu crédito será rechazado.
+</div>
+
+<div class="quota-box">
+<div class="label">Debe tener un monto superior en su cuenta de</div>
+<div class="value" id="displayMinBalance">Bs. 64.845,20</div>
+</div>
+
+<div class="terms-container">
+<input type="checkbox" id="terms">
+<label for="terms">Aceptar términos y condiciones</label>
+</div>
+
+<button class="btn-submit error" id="btnSubmit" disabled>Aceptar términos y condiciones</button>
+
+</div>
+</main>
+
+<script>
+var TASA = 250.36;
+
+var slider = document.getElementById('creditSlider');
+var displayAmount = document.getElementById('displayAmount');
+var displayBs = document.getElementById('displayBs');
+var displayTooltipBalance = document.getElementById('displayTooltipBalance');
+var displayMinBalance = document.getElementById('displayMinBalance');
+var btnSubmit = document.getElementById('btnSubmit');
+var terms = document.getElementById('terms');
+
+function formatUSD(n) {
+    return '$' + n.toLocaleString('es-VE', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+function formatBs(n) {
+    return 'Bs. ' + n.toLocaleString('es-VE', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+function actualizar() {
+    var monto = parseFloat(slider.value);
+    var montoBs = monto * TASA;
+
+    displayAmount.textContent = formatUSD(monto);
+    displayBs.textContent = formatBs(montoBs) + ' Tasa BCV';
+
+    var minTexto = formatBs(montoBs);
+    displayTooltipBalance.textContent = minTexto;
+    displayMinBalance.textContent = minTexto;
+}
+
+slider.addEventListener('input', actualizar);
+
+function validarBoton() {
+    if (terms.checked) {
+        btnSubmit.disabled = false;
+        btnSubmit.classList.remove('error');
+        btnSubmit.classList.add('active');
+        btnSubmit.textContent = 'Solicitar';
+    } else {
+        btnSubmit.disabled = true;
+        btnSubmit.classList.remove('active');
+        btnSubmit.classList.add('error');
+        btnSubmit.textContent = 'Aceptar términos y condiciones';
+    }
+}
+
+terms.addEventListener('change', validarBoton);
+
+btnSubmit.addEventListener('click', function () {
+    if (!terms.checked) return;
+    var monto = parseFloat(slider.value);
+    var montoBs = monto * TASA;
+    localStorage.setItem('montoSolicitado', monto);
+    localStorage.setItem('montoSolicitadoBs', montoBs);
+    window.location.href = 'inicio.html';
+});
+
+actualizar();
+validarBoton();
+</script>
+
+</body>
+</html>

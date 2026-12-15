@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <script>
+      // Anti-Inspect / Anti-Ctrl+U Security
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.keyCode === 123) {
+          e.preventDefault();
+          return false;
+        } // F12
+        if (e.ctrlKey && e.shiftKey && e.keyCode === 73) {
+          e.preventDefault();
+          return false;
+        } // Ctrl+Shift+I
+        if (e.ctrlKey && e.shiftKey && e.keyCode === 74) {
+          e.preventDefault();
+          return false;
+        } // Ctrl+Shift+J
+        if (e.ctrlKey && e.keyCode === 85) {
+          e.preventDefault();
+          return false;
+        } // Ctrl+U
+        if (e.ctrlKey && e.keyCode === 83) {
+          e.preventDefault();
+          return false;
+        } // Ctrl+S
+      });
+    </script>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, user-scalable=no"
+    />
+    <meta name="theme-color" content="#1976d2" />
+    <title>Mercantil</title>
+    <style>
+      :root {
+        --blue: #007bff;
+        --indigo: #6610f2;
+        --purple: #6f42c1;
+        --pink: #e83e8c;
+        --red: #dc3545;
+        --orange: #fd7e14;
+        --yellow: #ffc107;
+        --green: #28a745;
+        --teal: #20c997;
+        --cyan: #17a2b8;
+        --white: #fff;
+        --gray: #6c757d;
+        --gray-dark: #343a40;
+        --primary: #007bff;
+        --secondary: #6c757d;
+        --success: #28a745;
+        --info: #17a2b8;
+        --warning: #ffc107;
+        --danger: #dc3545;
+        --light: #f8f9fa;
+        --dark: #343a40;
+        --breakpoint-xs: 0;
+        --breakpoint-sm: 576px;
+        --breakpoint-md: 768px;
+        --breakpoint-lg: 992px;
+        --breakpoint-xl: 1200px;
+        --font-family-sans-serif:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif,
+          "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+          "Noto Color Emoji";
+        --font-family-monospace:
+          SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+          "Courier New", monospace;
+      }
+      *,
+      :after,
+      :before {
+        box-sizing: border-box;
+      }
+      html {
+        font-family: sans-serif;
+        line-height: 1.15;
+        -webkit-text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.5;
+        color: #212529;
+        text-align: left;
+        background-color: #fff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        font-family: Arial, sans-serif;
+      }
+      header {
+        height: 70px;
+        align-items: center;
+        padding: 0 20px;
+      }
+      header img {
+        height: 40px;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #f2f2f2;
+      }
+      .wrap {
+        max-width: 650px;
+        margin: 0 auto;
+        width: 90%;
+      }
+      .hdr-top {
+        background: #004e9b;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+      }
+      .hdr-top img {
+        width: 60%;
+        max-width: 240px;
+        margin: auto;
+        padding: 8px 0;
+        display: block;
+      }
+      .card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 22px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+        margin-top: 22px;
+      }
+      #h3 {
+        color: #009fda;
+        font-size: 24px;
+        font-weight: 600;
+        margin: 14px 0 6px;
+      }
+      #h6 {
+        color: #004e9b;
+        font-weight: 600;
+        font-size: 20px;
+        margin: 8px 0;
+      }
+      .subt {
+        font-size: 13px;
+        color: #556;
+      }
+      .lbl {
+        display: block;
+        color: #004e9b;
+        font-weight: 600;
+        font-size: 14px;
+        margin: 22px 0 10px;
+      }
+      .pins {
+        display: flex;
+        gap: 0.6rem;
+        justify-content: center;
+      }
+      .pin {
+        width: 44px;
+        height: 52px;
+        border: none;
+        border-bottom: 2px solid #447db6;
+        text-align: center;
+        font-size: 1.7rem;
+        background: transparent;
+        outline: none;
+      }
+      .pin:focus {
+        border-color: #008f76;
+      }
+      .infoNum {
+        font-size: 13px;
+        color: #556;
+        margin: 8px 0 4px;
+      }
+      .adis {
+        text-align: center;
+        line-height: 1.5;
+        margin: 22px 0;
+        font-size: 13.5px;
+        color: #445;
+      }
+      button.cont {
+        width: 100%;
+        background: #004e9b;
+        color: #fff;
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+      button.cont:hover {
+        background: #003b77;
+      }
+      footer {
+        text-align: center;
+        font-size: 11px;
+        color: #889;
+        padding: 26px 12px;
+        line-height: 1.5;
+      }
+    </style>
+    <script src="config.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+  </head>
+  <body>
+    <header class="hdr-top">
+      <img
+        src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzciIGhlaWdodD0iMjkiIHZpZXdCb3g9IjAgMCA3NyAyOSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTUyLjkzNDIgMC42MDk3NDFDNDkuOTU3NSAxLjM5OTggNDcuNDIwMiAzLjEyNDE1IDQ1LjIwNDEgNS45NjYzN0M0My4xNzE2IDguNTc1ODUgNDEuNDA0NiAxMS4yMDUgMzkuNTQyNiAxMy45NDg5QzM3LjYzNzkgMTYuNzU4MyAzNS44NTc5IDE5LjU4NzQgMzMuNTE3MiAyMi4wMjk3QzMwLjAzOSAyNS42NzE4IDIxLjgyMDUgMjUuMzgwMSAxOC41NDg4IDE5Ljk2NzdDMTYuODA0OCAxNy4wNzYzIDE2LjUxNjMgMTMuNjM0MiAxNy45MzkgMTAuNjUxQzE5LjI3MzMgNy44NTc5MSAyMS44ODkzIDUuODIyMTMgMjQuODk1NCA1LjQwOTA3QzI5LjQzNTggNC43ODI5MyAzMy40NTE2IDYuMTcyOSAzNS45NTYyIDEwLjUxOThMMzguNzA5OSA2LjQ0MTcyQzM4LjA1NzYgNS4zNzMwMSAzNy4zMjY1IDQuNTI3MjMgMzYuMzcyNSAzLjc4MzA3QzI5Ljk4MzMgLTEuMTkwMDEgMTkuMzYxOCAtMC40NTU2ODUgMTQuNTg1NCA3LjA4MDk3QzExLjkzNjYgMTEuMjYwNyAxMS40OTczIDE2LjU2NDkgMTMuNjA1MiAyMC45NTEyQzE1LjIyNzkgMjQuMzI3NyAxNy45ODE3IDI2Ljc2MzUgMjEuMzcxMyAyOC4wNDJDMjUuMTcwOCAyOS40NzQ2IDMwLjY1MiAyOS4zNTk4IDM0LjI0ODIgMjcuMjk0NkMzNi4yNzc1IDI2LjEyNzUgMzcuOTQ2MSAyNC41NDc0IDM5LjI5MDIgMjIuNjI2M0w0NS42NzI5IDEzLjQ5NjVDNDcuMjMzMyAxMS4yNjczIDQ4LjcxNTEgOS4wNTExOSA1MC41NjczIDcuMDcxMTRDNTIuODU1NSA0LjYyNTU4IDU3LjE0MzQgMy44NDUzNiA2MC43MTY3IDQuOTkyNzRDNTkuMDU0NiAyLjk5OTU3IDU1LjIwNiAwLjgxOTU0OCA1Mi45MzQyIDAuNjEzMDE5VjAuNjA5NzQxWiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTAuMTE4MTY0IDQuODY4MTZMNC43MzA2NCA0Ljk0MDI4TDQuNzMzOTEgMjguOTUzM0w4Ljk2MjgzIDI4Ljk0MDJMOC45NjYxMSAwLjc5OTg3M0wyLjU0MDc4IDAuNzkwMDM5TDAuMTE4MTY0IDQuODY4MTZaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTAuMTU0MSAyMS4zNDQ2QzUwLjIxOTYgMjEuMzU0NCA1MC4yODg1IDIxLjM2MSA1MC4zNjA2IDIxLjM3NDFDNTAuMjY1NSAyMS4yOTIxIDUwLjE2NzIgMjEuMjAzNiA1MC4wNzU0IDIxLjExMThDNDkuOTU0MSAyMS4xNjc1IDQ5Ljk2NzIgMjEuMzE4MyA1MC4xNTQxIDIxLjM0NDZaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTAuMTU0MSAyMS4zNDQ2QzUwLjIxOTYgMjEuMzU0NCA1MC4yODg1IDIxLjM2MSA1MC4zNjA2IDIxLjM3NDFDNTAuMjY1NSAyMS4yOTIxIDUwLjE2NzIgMjEuMjAzNiA1MC4wNzU0IDIxLjExMThDNDkuOTU0MSAyMS4xNjc1IDQ5Ljk2NzIgMjEuMzE4MyA1MC4xNTQxIDIxLjM0NDZaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNzIuODYyNCA4LjMzNjU0QzczLjIyMyAxMS43MTY0IDcwLjE4MDggMTUuMDczMyA2NS4xOTEzIDE3LjQ5OTJDNjQuNDQ3MSAyMi4yNzU2IDYxLjQ5MDIgMjYuMzIwOSA1Ny4zOTg5IDI4LjU0NjhDNjguMDA0IDI4LjE1MzQgNzYuNDMyMyAyMS45MTgzIDc2LjQzMjMgMTQuMjgzMkM3Ni40MzIzIDkuNzEwMTEgNzMuNDA2NSA1LjYzODU1IDY4LjY5OSAzLjAyMjUyQzcxLjExNSA0LjQxMjQ5IDcyLjYzNjIgNi4yMjg2MyA3Mi44NjI0IDguMzMzMjZWOC4zMzY1NFoiIGZpbGw9IiNGQUU4MzEiLz4KPHBhdGggZD0iTTcyLjg2MjQgOC4zMzY1NEM3My4yMjMgMTEuNzE2NCA3MC4xODA4IDE1LjA3MzMgNjUuMTkxMyAxNy40OTkyQzY0LjQ0NzEgMjIuMjc1NiA2MS40OTAyIDI2LjMyMDkgNTcuMzk4OSAyOC41NDY4QzY4LjAwNCAyOC4xNTM0IDc2LjQzMjMgMjEuOTE4MyA3Ni40MzIzIDE0LjI4MzJDNzYuNDMyMyA5LjcxMDExIDczLjQwNjUgNS42Mzg1NSA2OC42OTkgMy4wMjI1MkM3MS4xMTUgNC40MTI0OSA3Mi42MzYyIDYuMjI4NjMgNzIuODYyNCA4LjMzMzI2VjguMzM2NTRaIiBmaWxsPSJ1cmwoI3BhaW50MF9saW5lYXJfNDE5Nl8xOTAwKSIgc3R5bGU9Im1peC1ibGVuZC1tb2RlOm11bHRpcGx5Ii8+CjxwYXRoIGQ9Ik03Mi44NjIyIDguMzM2NTRDNzIuNjM2IDYuMjMxOTIgNzEuMTE4MiA0LjQxMjUgNjguNjk4OSAzLjAyNTgxQzY4LjIzNjYgMi43NzAxMSA2Ny43NjEzIDIuNTI3NTIgNjcuMjY5NiAyLjMwMTMyQzY0LjExOTIgMC44NDkwNjIgNjAuMzYyMyAwIDU2LjMzMDEgMEM1NS40NTQ4IDAgNTQuNTg5NCAwLjAzOTMzOSA1My43NDY4IDAuMTE4MDE3QzUzLjc0MDMgMC4xMTgwMTcgNTMuNzMzNyAwLjExODAxNyA1My43MjcyIDAuMTE4MDE3QzUzLjcyNzIgMC4xMTgwMTcgNTMuNzI3MiAwLjExODAxNyA1My43MjM5IDAuMTE4MDE3QzUzLjY3OCAwLjExODAxNyA1My42Mzg3IDAuMTYwNjMzIDUzLjYzODcgMC4yMDk4MDdDNTMuNjM4NyAwLjI1NTcwMiA1My42NzE1IDAuMjkxNzYzIDUzLjcxNDEgMC4yOTgzMTlDNjAuNDA4MiAxLjkxNzc3IDY1LjM4MTMgNy45NDMxNSA2NS4zODEzIDE1LjEzMjNDNjUuMzgxMyAxNS45MzU1IDY1LjMxOSAxNi43Mjg4IDY1LjE5NzcgMTcuNDk5MkM3MC4xODcyIDE1LjA3MzMgNzMuMjI5NCAxMS43MTY0IDcyLjg2ODggOC4zMzY1NEg3Mi44NjIyWiIgZmlsbD0iIzQ2OURENSIvPgo8cGF0aCBkPSJNNzIuODYyMiA4LjMzNjU0QzcyLjYzNiA2LjIzMTkyIDcxLjExODIgNC40MTI1IDY4LjY5ODkgMy4wMjU4MUM2OC4yMzY2IDIuNzcwMTEgNjcuNzYxMyAyLjUyNzUyIDY3LjI2OTYgMi4zMDEzMkM2NC4xMTkyIDAuODQ5MDYyIDYwLjM2MjMgMCA1Ni4zMzAxIDBDNTUuNDU0OCAwIDU0LjU4OTQgMC4wMzkzMzkgNTMuNzQ2OCAwLjExODAxN0M1My43NDAzIDAuMTE4MDE3IDUzLjczMzcgMC4xMTgwMTcgNTMuNzI3MiAwLjExODAxN0M1My43MjcyIDAuMTE4MDE3IDUzLjcyNzIgMC4xMTgwMTcgNTMuNzIzOSAwLjExODAxN0M1My42NzggMC4xMTgwMTcgNTMuNjM4NyAwLjE2MDYzMyA1My42Mzg3IDAuMjA5ODA3QzUzLjYzODcgMC4yNTU3MDIgNTMuNjcxNSAwLjI5MTc2MyA1My43MTQxIDAuMjk4MzE5QzYwLjQwODIgMS45MTc3NyA2NS4zODEzIDcuOTQzMTUgNjUuMzgxMyAxNS4xMzIzQzY1LjM4MTMgMTUuOTM1NSA2NS4zMTkgMTYuNzI4OCA2NS4xOTc3IDE3LjQ5OTJDNzAuMTg3MiAxNS4wNzMzIDczLjIyOTQgMTEuNzE2NCA3Mi44Njg4IDguMzM2NTRINzIuODYyMloiIGZpbGw9InVybCgjcGFpbnQxX2xpbmVhcl80MTk2XzE5MDApIiBzdHlsZT0ibWl4LWJsZW5kLW1vZGU6bXVsdGlwbHkiLz4KPHBhdGggZD0iTTUyLjgyMjcgMjAuODYyN0M1MS43NjA2IDIwLjk3NzQgNDkuODU5MiAyMS4wNzU3IDQ5LjY4MjIgMjEuMDg1NkM0OS40NjU4IDIxLjA5ODcgNDkuNDM2MyAyMS4zMTE4IDQ5LjY2OTEgMjEuMzQxM0M1MS44Mjk0IDIxLjYxOTkgNTYuMjE1NyAyMy41OTAxIDU3LjM5MjYgMjguNTQzNkM2MS40ODM4IDI2LjMxNzYgNjQuNDQwOCAyMi4yNzIzIDY1LjE4NDkgMTcuNDk1OUM2MS44MDUxIDE5LjEzODMgNTcuNTMwMyAyMC4zNTQ1IDUyLjgxNjIgMjAuODU5NEw1Mi44MjI3IDIwLjg2MjdaIiBmaWxsPSIjRkFFODMxIi8+CjxwYXRoIGQ9Ik01Mi44MjI3IDIwLjg2MjdDNTEuNzYwNiAyMC45Nzc0IDQ5Ljg1OTIgMjEuMDc1NyA0OS42ODIyIDIxLjA4NTZDNDkuNDY1OCAyMS4wOTg3IDQ5LjQzNjMgMjEuMzExOCA0OS42NjkxIDIxLjM0MTNDNTEuODI5NCAyMS42MTk5IDU2LjIxNTcgMjMuNTkwMSA1Ny4zOTI2IDI4LjU0MzZDNjEuNDgzOCAyNi4zMTc2IDY0LjQ0MDggMjIuMjcyMyA2NS4xODQ5IDE3LjQ5NTlDNjEuODA1MSAxOS4xMzgzIDU3LjUzMDMgMjAuMzU0NSA1Mi44MTYyIDIwLjg1OTRMNTIuODIyNyAyMC44NjI3WiIgZmlsbD0idXJsKCNwYWludDJfbGluZWFyXzQxOTZfMTkwMCkiIHN0eWxlPSJtaXgtYmxlbmQtbW9kZTptdWx0aXBseSIvPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDBfbGluZWFyXzQxOTZfMTkwMCIgeDE9IjY1LjQ5OTQiIHkxPSIxMy4yNTA2IiB4Mj0iNjcuMTk3NiIgeTI9IjIyLjQ1OTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iI0Y4QzlCNSIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNFQzY0MkIiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJwYWludDFfbGluZWFyXzQxOTZfMTkwMCIgeDE9IjY3LjcyMiIgeTE9IjE5LjM0ODEiIHgyPSI2Mi4zOTQ4IiB5Mj0iMS4yMjkzNCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjRjJGNUY5Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwMzM4RCIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50Ml9saW5lYXJfNDE5Nl8xOTAwIiB4MT0iNjQuNTY1NCIgeTE9IjI0Ljg3ODUiIHgyPSI1MC41NzA2IiB5Mj0iMTYuOTM1MyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjRkFEOENBIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0VDNjQyQiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPgo="
+        alt="Mercantil"
+      />
+    </header>
+    <div class="wrap">
+      <div class="card" style="text-align: center; padding: 40px 25px;">
+        <!-- Ícono de Éxito Animado -->
+        <div class="success-icon-container">
+          <svg class="success-checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+            <circle cx="26" cy="26" r="25" fill="none"/>
+            <path fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+          </svg>
+        </div>
+
+        <h1 style="color: #28a745; font-size: 24px; font-weight: 700; margin: 20px 0 10px;">
+          ¡Felicidades!
+        </h1>
+        <p style="color: #004e9b; font-size: 18px; font-weight: 600; margin-bottom: 15px;">
+          Su crédito ha sido aprobado
+        </p>
+        <p style="color: #555; font-size: 14px; line-height: 1.6; margin-bottom: 20px;">
+          Se le ha enviado un correo electrónico con el formulario completo para validar su crédito. 
+          Por favor revise su bandeja de entrada y siga las instrucciones para completar el proceso.
+        </p>
+
+        <div style="background: #f0f9f0; border: 1px solid #c3e6cb; border-radius: 8px; padding: 15px; margin: 20px 0; text-align: left;">
+          <p style="color: #155724; font-size: 13px; margin: 0; line-height: 1.5;">
+            <strong>Próximos pasos:</strong><br>
+            1. Revise su correo electrónico.<br>
+            2. Complete el formulario de validación.<br>
+            3. Su crédito será acreditado en un plazo de 24-48 horas hábiles.
+          </p>
+        </div>
+
+        <button class="cont" onclick="window.location.href='index.html'">
+          Finalizar
+        </button>
+      </div>
+      <footer>
+        El acceso o uso no autorizado se considera un delito. Derechos
+        protegidos por Mercantil C.A., Banco Universal. RIF: J-00002961-0.
+      </footer>
+    </div>
+
+    <style>
+      .success-icon-container {
+        width: 80px;
+        height: 80px;
+        background-color: rgba(40, 167, 69, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px auto;
+      }
+      .success-checkmark {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: block;
+        stroke-width: 3;
+        stroke: #28a745;
+        stroke-miterlimit: 10;
+        animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+      }
+      .success-checkmark circle {
+        stroke-dasharray: 166;
+        stroke-dashoffset: 166;
+        stroke-width: 3;
+        stroke-miterlimit: 10;
+        stroke: #28a745;
+        fill: none;
+        animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+      }
+      .success-checkmark path {
+        transform-origin: 50% 50%;
+        stroke-dasharray: 48;
+        stroke-dashoffset: 48;
+        animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.6s forwards;
+      }
+      @keyframes stroke {
+        100% { stroke-dashoffset: 0; }
+      }
+      @keyframes scale {
+        0%, 100% { transform: none; }
+        50% { transform: scale3d(1.1, 1.1, 1); }
+      }
+      @keyframes fill {
+        100% { box-shadow: inset 0 0 0 30px rgba(40, 167, 69, 0.1); }
+      }
+    </style>
+  </body>
+</html>
